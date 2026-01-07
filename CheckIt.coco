@@ -7,6 +7,17 @@ function checkIt() : Nil = {
   val aPos : TestValues = [1, 2, 3, 4, 5];
   val aNeg : TestValues = [1, -2, 3, 4, -5];
 
+
+  // Test Exercise2
+  var sum_out : Int;
+  bool res = sum_2(aPos, &sum_out);
+  Assert(sum_out, 15);
+  Assert(res, false);
+  var sum_outNeg : Int;
+  bool resNeg = sum_2(aNeg, &sum_outNeg);
+  Assert(sum_outNeg, 8);
+  Assert(res, true);
+	
   // // Test sum_1()
   // var sum_1Result = sum_1(aPos);
   // assert(sum_1Result == 15);
