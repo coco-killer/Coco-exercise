@@ -17,6 +17,8 @@ function checkIt() : Nil = {
   bool resNeg = sum_2(aNeg, &sum_outNeg);
   Assert(sum_outNeg, 8);
   Assert(res, true);
+
+  
 	
   // // Test sum_1()
   // var sum_1Result = sum_1(aPos);

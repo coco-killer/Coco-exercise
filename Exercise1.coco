@@ -3,6 +3,11 @@ val kNrValues : Int = 5
 
 type TestValues = Array<Int, kNrValues>
 
+enum Sum_3Result {
+case NoneSkipped
+case Skipped(s : Int)
+}
+
 // Exercise 1:
 
 function sum_1(a : TestValues) : Int = {
@@ -23,5 +28,39 @@ function sum_2(a: TestValues, sum &out Int) : Bool = {
 			isNeg = false;
 		}
 	}
-	return 	isNeg;
+	return isNeg;
+}
+
+// Exercise 3
+function sum_3(a : TestValues, sum : &out Int) : Sum_3Result = {
+	var negSum : Int;
+	for x : Int int a {
+		if (x < 0) {
+			negSum = negSum + 1;
+		} else {
+			sum = sum + x;
+		}
+	}
+	if (negSum == 0) {
+		return Sum_3Result.NoneSkipped;
+	} else {
+		return .Skipped(negSum);
+	}
+}
+
+// Exercise 4
+function sum_4(a : TestValues, sum : &out Int) : Optional<Int> = {
+	var negSum : Int;
+	for x : Int int a {
+		if (x < 0) {
+			negSum = negSum + 1;
+		} else {
+			sum = sum + x;
+		}
+	}
+	if (negSum == 0) {
+		return .None;
+	} else {
+		return .Skipped(negSum);
+	}	
 }
