@@ -1,0 +1,121 @@
+// import unqualified Session_2_Exercises
+import unqualified Exercises
+
+// Test function.
+// As you complete each exercise, uncomment the corresponding set of tests in this module.
+function checkIt() : Nil = {
+  val aPos : TestValues = [1, 2, 3, 4, 5];
+  val aNeg : TestValues = [1, -2, 3, 4, -5];
+
+  // // Test sum_1()
+  // var sum_1Result = sum_1(aPos);
+  // assert(sum_1Result == 15);
+  // sum_1Result = sum_1(aNeg);
+  // assert(sum_1Result == 1);
+  //
+  // // Test sum_2()
+  // var sum_2Out : Int;
+  // var b = sum_2(aPos, &sum_2Out);
+  // assert(!b && sum_2Out == 15);
+  // b = sum_2(aNeg, &sum_2Out);
+  // assert(b && sum_2Out == 8);
+  //
+  // // Test sum_3()
+  // var sum_3Out : Int;
+  // var sum_3Result = sum_3(aPos, &sum_3Out);
+  // b = match (sum_3Result) {
+  //   .NoneSkipped => false,
+  //   .Skipped(_) => true,
+  // };
+  // assert(!b && sum_3Out == 15);
+  //
+  // sum_3Result = sum_3(aNeg, &sum_3Out);
+  // b = match (sum_3Result) {
+  //   .NoneSkipped => false,
+  //   .Skipped(s) => s == 2,
+  // };
+  // assert(b && sum_3Out == 8);
+  //
+  // // Test sum_4()
+  // var sum_4Out : Int;
+  // var sum_4Result = sum_4(aPos, &sum_4Out);
+  // b = match (sum_4Result) {
+  //   .None => false,
+  //   .Some(_) => true,
+  // };
+  // assert(!b && sum_4Out == 15);
+  //
+  // sum_4Result = sum_4(aNeg, &sum_4Out);
+  // b = match (sum_4Result) {
+  //   .None => false,
+  //   .Some(s) => s == 2,
+  // };
+  // assert(b && sum_4Out == 8);
+  //
+  // // Test sum_5()
+  // var sum_5result = sum_5(aPos);
+  // assert(!sum_5result.skipped.hasValue() && sum_5result.sum == 15);
+  //
+  // sum_5result = sum_5(aNeg);
+  // assert(sum_5result.skipped.hasValue() && sum_5result.skipped.value() == 2 && sum_5result.sum == 8);
+  //
+  // // Test sum_6()
+  // var sum_6result = sum_6(aPos);
+  // assert(!sum_6result.skipped.hasValue() && sum_6result.sum == 15);
+  //
+  // sum_6result = sum_6(aNeg);
+  // assert(sum_6result.skipped.hasValue() && sum_6result.skipped.value() == 2 && sum_6result.sum == 8);
+  //
+  // // Test sum_7()
+  // var sum_7result = sum_7(.None);
+  // assert(sum_7result.isError());
+  //
+  // sum_7result = sum_7(.Some(aPos));
+  // assert(sum_7result.isOk() && sum_7result.value() == 15);
+  //
+  // sum_7result = sum_7(.Some(aNeg));
+  // assert(sum_7result.isOk() && sum_7result.value() == 1);
+  //
+  // // Test sum_8()
+  // var sum_8result = sum_8(.None, .None);
+  // assert(sum_8result.isError());
+  //
+  // sum_8result = sum_8(.Some(aPos), .None);
+  // assert(sum_8result.isError());
+  //
+  // sum_8result = sum_8(.None, .Some(aNeg));
+  // assert(sum_8result.isError());
+  //
+  // sum_8result = sum_8(.Some(aPos), .Some(aNeg));
+  // assert(sum_8result.isOk() && sum_8result.value() == 16);
+  //
+  // // Test sum_9()
+  // var sum_9result = sum_9([.Some(aNeg), .Some(aPos)]);
+  // assert(sum_9result.isOk() && sum_9result.value() == 16);
+  //
+  // sum_9result = sum_9([.None, .Some(aPos)]);
+  // assert(sum_9result.isError());
+  //
+  // sum_9result = sum_9([.Some(aNeg), .None]);
+  // assert(sum_9result.isError());
+  //
+  // // Test matMul()
+  // val inp1 : Array<Int, 3> = [3, 4, 2];
+  // val inp2 : Array<Array<Int, 4>, 3> = [[13, 9, 7, 15], [8, 7, 4, 6], [6, 4, 0, 3]];
+  // val outp = matMul(inp1, inp2);
+  // // check outp = inp1 * inp2
+  // assert(outp == [83, 63, 37, 75]);
+  //
+  // // Test breakIt()
+  // b = breakIt([aPos, aNeg]);
+  // assert(b);
+}
+
+// Test driver port
+port TestDriver {
+  function testIt() : Nil
+
+  machine {
+    testIt() = checkIt()
+  }
+}

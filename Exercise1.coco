@@ -1,0 +1,27 @@
+// For all these tests, use the following type alias for the array of input values
+val kNrValues : Int = 5
+
+type TestValues = Array<Int, kNrValues>
+
+// Exercise 1:
+
+function sum_1(a : TestValues) : Int = {
+    var result : Int;
+    for x: Int in a {
+        result = result + x;
+    }
+    return result;
+}
+
+// Exercise 2
+function sum_2(a: TestValues, sum &out Int) : Bool = {
+	var isNeg : Bool;
+	for x : Int in a {
+		if (x > 0) {
+			sum = sum + x; 
+		} else {
+			isNeg = false;
+		}
+	}
+	return 	isNeg;
+}
